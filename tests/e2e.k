@@ -1,0 +1,16 @@
+import std;
+import font_fallback from "..";
+
+fn main() {
+    // primary covers bit 0 (latin), cjk covers bit 1 (han), sym covers bit 2 (emoji)
+    let r = font_fallback::select_font(1, 1, 2, 4);
+    assert(r.ok && r.font_tier == 2);
+
+    let miss = font_fallback::select_font(3, 1, 2, 4);
+    assert(!miss.ok && miss.rc == 2);
+    assert(font_fallback::fallback_diagnostic(miss.rc) == "glyph_missing_in_fallback_chain");
+
+    let s = font_fallback::select_font(2, 1, 2, 4);
+    assert(s.ok && s.font_tier == 3);
+    print("E2E OK");
+}
