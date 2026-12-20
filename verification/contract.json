@@ -2,7 +2,7 @@
   "scope": "字体回退链解析器，按主字体 -> CJK 回退 -> 符号回退的确定性顺序匹配码点覆盖掩码，缺失时报告不可渲染。",
   "domain": "码点脚本类别与三级字体覆盖位掩码共 48 组字体回退验证。",
   "mutant": [
-    "    if core::covers(cjk_mask, script_bit) {",
+    "    if font_fallback_core::covers(cjk_mask, script_bit) {",
     "    if false {"
   ]
 }

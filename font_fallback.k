@@ -1,7 +1,7 @@
 namespace font_fallback;
 
 import std;
-import .internal.core;
+import .internal.font_fallback_core;
 
 struct FontMatch {
     ok:        bool = false,
@@ -21,13 +21,13 @@ fn select_font(script_bit: i64, primary_mask: i64, cjk_mask: i64, sym_mask: i64)
     if script_bit < 0 || script_bit > 7 {
         return FontMatch { ok: false, rc: 1, .. };
     }
-    if core::covers(primary_mask, script_bit) {
+    if font_fallback_core::covers(primary_mask, script_bit) {
         return FontMatch { ok: true, rc: 0, font_tier: 1 };
     }
-    if core::covers(cjk_mask, script_bit) {
+    if font_fallback_core::covers(cjk_mask, script_bit) {
         return FontMatch { ok: true, rc: 0, font_tier: 2 };
     }
-    if core::covers(sym_mask, script_bit) {
+    if font_fallback_core::covers(sym_mask, script_bit) {
         return FontMatch { ok: true, rc: 0, font_tier: 3 };
     }
     return FontMatch { ok: false, rc: 2, .. };
