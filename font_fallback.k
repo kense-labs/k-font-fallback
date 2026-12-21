@@ -9,7 +9,7 @@ struct FontMatch {
     font_tier: i64  = 0,
 }
 
-fn fallback_diagnostic(rc: i64) -> const u8[:] {
+inline fn fallback_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_script_id"; }
     if rc == 2 { return "glyph_missing_in_fallback_chain"; }
@@ -17,7 +17,7 @@ fn fallback_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // tier: 1=primary, 2=cjk_fallback, 3=symbol_fallback
-fn select_font(script_bit: i64, primary_mask: i64, cjk_mask: i64, sym_mask: i64) -> FontMatch {
+inline fn select_font(script_bit: i64, primary_mask: i64, cjk_mask: i64, sym_mask: i64) -> FontMatch {
     if script_bit < 0 || script_bit > 7 {
         return FontMatch { ok: false, rc: 1, .. };
     }
